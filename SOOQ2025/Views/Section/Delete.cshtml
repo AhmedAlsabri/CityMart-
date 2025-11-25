@@ -1,0 +1,37 @@
+﻿@model Section
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">حذف قسم</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size: 50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <h6 class="alert alert-danger">هل تريد حذف القسم ؟</h6>
+            <form asp-action="Delete" class="row g-2" method="post">
+                <div class="col-12">
+                    <label asp-for="IdSection">رقم القسم</label><br />
+                    <span asp-validation-for="IdSection" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="IdSection" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Name">الاسم كامل</label><br />
+                    <span class="text-danger" asp-validation-for="Name"></span><br />
+                    <input  class="form-control" asp-for="Name" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="SectionImg">الصورة</label><br />
+                    <span asp-validation-for="SectionImg" class="text-danger"></span><br />
+                    <input readonly class="form-control" asp-for="SectionImg" />
+                </div>
+                <div class="col-md-6">
+                    <button class="btn btn-light" type="submit">حذف</button>
+                    <button asp-action="Index" class="btn btn-danger" type="submit">إلغاء</button>
+                </div>
+                    <div class="col-md-6">
+            </div>
+            </form>
+        </div>
+    </div>
+</div>

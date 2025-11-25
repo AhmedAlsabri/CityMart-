@@ -1,0 +1,65 @@
+﻿@*@using SOOQ2025.Repository.Interface*@
+@using SOOQ2025.ViewModel
+@model RetrailerVM
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">إضافة تاجر</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size: 50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Create" enctype="multipart/form-data" class="row g-2" method="post">
+                <div class="col-md-6">
+                    <label asp-for="FullName">الاسم كامل</label><br />
+                    <span class="text-danger" asp-validation-for="FullName"></span><br />
+                    <input class="form-control" asp-for="FullName" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Phone">رقم الهاتف</label><br />
+                    <span class="text-danger" asp-validation-for="Phone"></span><br />
+                    <input class="form-control" asp-for="Phone" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Address">العنوان</label><br />
+                    <span class="text-danger" asp-validation-for="Address"></span><br />
+                    <input class="form-control" asp-for="Address" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email">الايميل</label><br />
+                    <span class="text-danger" asp-validation-for="Email"></span><br />
+                    <input class="form-control" asp-for="Email" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Contracttrading">صورة عقد المحل</label><br />
+                    <span asp-validation-for="Contracttrading" class="text-danger"></span><br />
+                                    <input type="file" class="form-control" name="imgFile" />
+               
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="infocard">صورة البطاقة الشخصية</label><br />
+                    <span asp-validation-for="infocard" class="text-danger"></span><br />
+                    <input type="file" class="form-control" name="imgFile2" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Nametrading">الاسم التجاري</label><br />
+                    <span asp-validation-for="Nametrading" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Nametrading" />
+                </div>
+              
+                <div class="col-12">
+                    <label asp-for="Password">كلمة السر</label><br />
+                    <span asp-validation-for="Password" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Password" type="password" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="ConfirmPassword">اعد كتابة كلمة السر</label><br />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="ConfirmPassword" type="password" />
+                </div>
+                <i><button class="btn btn-light" type="submit">إضافة</button></i>
+            </form>
+        </div>
+    </div>
+</div>

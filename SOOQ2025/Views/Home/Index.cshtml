@@ -1,0 +1,236 @@
+﻿@model Dashboard
+<div class="logo_icon">
+    <img src="assets/images/logo.png" class="logo_photo" alt="">
+</div>
+<div class="row">   
+    <!--تجار الجملة-->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bxs-user bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            تجار الجملة 
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @if (Model != null)
+                            {
+                                @Model.WholesalerCount
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Wholesaler" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    <!--تجار التجزئه-->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bxs-user bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            نجار التجزئة
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @if (Model != null)
+                            {
+                                @Model.RetrailerCount
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Retrailer" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    <!--القطاعات-->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bx-menu bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            القطاعات
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-1200">
+                            @if (Model != null)
+                            {
+                                @Model.SectorCount
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Sector" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    <!--الاقسام-->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bxs-box bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            الاقسام
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @if (Model != null)
+                            {
+                                @Model.SectionCount
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Products" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    <!--المنتجات-->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bxs-book bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            المنتجات
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @if (Model != null)
+                            {
+                                @Model.ProductCount
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Product" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    <!--الطلبات-->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bxs-circle bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            الطلبات
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @if (Model != null)
+                            {
+                                @Model.OrderCount
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Order" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    <!-- تفاصيل الطلبات-->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bxs-circle bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            تفاصيل الطلب  
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @if (Model != null)
+                            {
+                                @Model.Order_Details
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Order_Details" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    <!--الدعم الفني -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card card-custom border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <i class="bx bxs-square bx-lg text-gray-300"></i>
+                    </div>
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                            الدعم الفني والشكاوي 
+                        </div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">
+                            @if (Model != null)
+                            {
+                                @Model.SuportCount
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <a asp-controller="Support" class="bx bx-chevron-left text-secondary action_icon" style="font-size: 50; margin-right: 210px;"></a>
+            </div>
+        </div>
+    </div>
+    @*
+    <!--Chats-->
+    <div class="col-xl-3 col-md-6 mb-4">
+    <div class="card card-custom border-left-warning shadow h-100 py-2">
+    <div class="card-body">
+    <div class="row no-gutters align-items-center">
+    <div class="col-auto">
+    <i class="bx bxs-message-rounded bx-lg text-gray-300"></i>
+    </div>
+    <div class="col mr-2">
+    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+    الدردشات
+    </div>
+    <div class="h5 mb-0 font-weight-bold text-gray-800">
+    450
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>*@
+</div>
+ 

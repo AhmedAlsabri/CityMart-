@@ -1,0 +1,52 @@
+﻿@model Product
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">حذف منتج</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size: 50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <h6 class="alert alert-danger">هل تريد حذف المنتج ؟</h6>
+            <form asp-action="Delete" class="row g-2" method="post">
+                <div class="col-12">
+                    <label asp-for="IdPro">رقم المنتج</label><br />
+                    <span asp-validation-for="IdPro" class="text-danger"></span><br />
+                    <input readonly class="form-control" asp-for="IdPro" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Name">الاسم كامل</label><br />
+                    <span class="text-danger" asp-validation-for="Name"></span><br />
+                    <input readonly class="form-control" asp-for="Name" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="prodImage">الصورة</label><br />
+                    <span asp-validation-for="prodImage" class="text-danger"></span><br />
+                    <input readonly class="form-control" asp-for="prodImage" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Descrption">الوصف</label><br />
+                    <span asp-validation-for="Descrption" class="text-danger"></span><br />
+                    <input readonly class="form-control" asp-for="Descrption" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Unite">الوحدة</label><br />
+                    <span asp-validation-for="Unite" class="text-danger"></span><br />
+                    <input readonly class="form-control" asp-for="Unite" />
+                </div>
+                @*<div class="col-md-6">
+                    <label asp-for="IdWho">رقم التاجر</label><br />
+                    <span asp-validation-for="IdWho" class="text-danger"></span><br />
+                    <input readonly class="form-control" asp-for="IdWho" />
+                </div>*@
+                <div class="col-md-6">
+                    <button class="btn btn-light" type="submit">حذف</button>
+                    <button asp-action="Index" class="btn btn-danger" type="submit">إلغاء</button>
+                </div>
+                <div class="col-md-6">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

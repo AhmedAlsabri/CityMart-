@@ -1,0 +1,38 @@
+﻿@model Categories
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">تعديل الاصناف</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size:50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit" enctype="multipart/form-data" class="row g-2" method="post">
+                <div class="col-12">
+                    <label asp-for="idsections">رقم القسم</label><br />
+                    <span class="text-danger" asp-validation-for="Idcategories"></span><br />
+                    <input class="form-control" asp-for="Idcategories" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="name">الاسم</label><br />
+                    <span class="text-danger" asp-validation-for="name"></span><br />
+                    <input class="form-control" asp-for="name" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="catImage">الصورة</label><br />
+                    <span asp-validation-for="catImage" class="text-danger"></span><br />
+                    <input type="file" class="form-control" name="imgFile" />
+                    <br />
+                </div>
+                <div class="col-12">
+                    <label asp-for="idsections"></label>
+                    <span class="text-danger" asp-validation-for="idsections"></span>
+                    <select asp-for="idsections" asp-items='@new SelectList(ViewData["Sections"] as List<Section>, "IdSection", "Name")'></select>
+                    <br />
+                </div>
+                <i><button class="btn btn-light" type="submit">تعديل</button></i>
+            </form>
+        </div>
+    </div>
+</div>

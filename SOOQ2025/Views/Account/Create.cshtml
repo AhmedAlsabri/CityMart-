@@ -1,0 +1,49 @@
+﻿@*@using SOOQ2025.Repositories.Interface@**@
+@using SOOQ2025.ViewModel
+@model UserVM
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">إضافة مستخدم</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size: 50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Create" enctype="multipart/form-data" class="row g-2" method="post">
+              <div class="col-12">
+                   
+                  @*<label asp-for="Id">رقم العميل</label><br />
+                    <span asp-validation-for="Id" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Id" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="IdUser">رقم العميل2</label><br />
+                    <span asp-validation-for="IdUser" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="IdUser" />
+                </div>
+*@                <div class="col-12">
+                    <label asp-for="Fullname">الاسم كامل</label><br />
+                    <span asp-validation-for="Fullname" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Fullname" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email">الايميل</label><br />
+                    <span asp-validation-for="Email" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Email" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Password">كلمة السر</label><br />
+                    <span asp-validation-for="Password" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Password" type="password" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="ConfirmPassword">اعد كتابة كلمة السر</label><br />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="ConfirmPassword" type="password" />
+                </div>
+                <i><button class="btn btn-light" type="submit">إضافة</button></i>
+            </form>
+        </div>
+    </div>
+</div>

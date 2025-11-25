@@ -1,0 +1,51 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model IEnumerable<IdentityRole>
+
+@if (Model is not null)
+{
+    <div class="card card-custom mt-1">
+        <div class="card-header">
+            <h3 class="card-title">الصلاحيات</h3>
+            <a asp-action="Create" class="btn btn-light">إضافة صلاحية   <i class="bx bx-plus"></i></a>
+        </div>
+        <div class="card-body">
+            <row>
+                <div class="col-sm-12 col-lg-12 col-xs-12">
+                    <table class="table" id="selectedBookEntryGrid">
+                        <thead style="font-size: 18px;">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">الاسم</th>
+                                <th scope="col">الاجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Id</td>
+                                    <td>@item.Name</td>
+                                    <td>
+                                        <div class="action_div">
+                                            <div class="action_icon">
+                                                <a asp-action="Edit" asp-route-id="@item.Id"><i class="bx bx-pencil text-info" style="font-size: 30;"></i></a>
+                                            </div>
+                                            <div class="action_icon">
+                                                <a asp-action="Delete" asp-route-id="@item.Id"><i class="bx bx-trash text-danger" style="font-size: 30;"></i></a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </row>
+        </div>
+    </div>
+}
+else
+{
+    <br />
+    <div class="alert alert-info">لا توجد بيانات</div>
+}

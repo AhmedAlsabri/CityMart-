@@ -1,0 +1,35 @@
+﻿@using SOOQ2025.ViewModel
+@{
+    Layout = "_AccountLayout";
+}
+@model LoginVM
+<div class="col-12">
+    <div class="card py-3 px-5">
+        <form asp-action="Login" method="post">
+           @* <link rel="icon" href="~/assets/images/logo.png">*@
+            <img class="mb-4" src="~/assets/images/logo.png" alt ="" width="290" height="250">
+            <h1 class="h4 mb-3 fw-normal">تسجيل الدخول</h1>
+            <div class="form-group">
+                <span class="text-danger" asp-validation-for="Email"></span><br />
+                <input asp-for="Email" type="text" class="form-control" placeholder="الايميل">
+            </div>
+            <div class="form-group">
+                <span class="text-danger" asp-validation-for="Password"></span><br />
+                <input asp-for="Password" type="password" class="form-control" placeholder="كلمة السر">
+            </div>
+            <div class="row mb-3">
+                <div class="col-md-6 col-12 bn text-end">
+                    <a asp-action="Register">انشاء حساب</a>
+                </div>
+                <div class="col-md-6 col-12">
+                    <div class="form-group form-check">
+                        <input asp-for="RememberMe" type="checkbox" class="form-check-input" id="exampleCheck1">
+                        <label class="form-check-label" for="exampleCheck1">تذكرني</label>
+                    </div>
+                </div>
+            </div>
+            <button class="w-100 btn btn-lg btn-primary" type="submit">تسجيل الدخول</button>
+            <p class="mt-5 mb-3 text-muted">2025  سوق المدينة</p>
+        </form>
+    </div>
+</div>

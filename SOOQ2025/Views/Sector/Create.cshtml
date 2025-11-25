@@ -1,0 +1,26 @@
+﻿@model Sector
+
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">إضافة قطاع</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size: 50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Create" enctype="multipart/form-data" method="post">
+                <label asp-for="Name">الاسم</label><br />
+                <span class="text-danger" asp-validation-for="Name"></span><br />
+                <input class="form-control" asp-for="Name" />
+
+                <label asp-for="Img">الصورة</label><br />
+                <span asp-validation-for="Img" class="text-danger"></span><br />
+                <input type="file" class="form-control" name="imgFile" />
+                <br />
+                <br />
+                <button class="btn btn-light" type="submit">إضافة</button>
+            </form>
+        </div>
+    </div>
+</div>

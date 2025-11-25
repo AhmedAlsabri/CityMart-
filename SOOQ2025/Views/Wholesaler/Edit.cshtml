@@ -1,0 +1,59 @@
+﻿@using SOOQ2025.Repository.Interface
+@using SOOQ2025.ViewModel
+@model SOOQ2025.ViewModel.WholesalerVM
+
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">تعديل تاجر الجملة</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size: 50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit" enctype="multipart/form-data" class="row g-2" method="post">
+                <input type="hidden" asp-for="IdWho" />
+                <input type="hidden" asp-for="UserId" />
+                <div class="col-md-6">
+                    <label asp-for="Fullname">الاسم كامل</label><br />
+                    <span class="text-danger" asp-validation-for="Fullname"></span>
+                    <input class="form-control" asp-for="Fullname" />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for=" Address">العنوان الحالي</label><br />
+                    <span class="text-danger" asp-validation-for="Address"></span><br />
+                    <input class="form-control" asp-for="Address" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Phone">رقم الهاتف</label><br />
+                    <span asp-validation-for="Phone" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Phone" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Email">الايميل</label><br />
+                    <span asp-validation-for="Email" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Email" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Nametrading">الاسم التجاري </label><br />
+                    <span asp-validation-for="Nametrading" class="text-danger"></span><br />
+                    <input class="form-control" asp-for=" Nametrading" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="logo">الشعار</label><br />
+                    <span asp-validation-for="logo" class="text-danger"></span><br />
+                    <input type="file" class="form-control" asp-for="logo" name="imgFile" /><br />
+                </div>
+                <div class="col-12">
+                    <label asp-for="recordImg">عقد المحل </label><br />
+                    <span asp-validation-for="recordImg" class="text-danger"></span><br />
+                    <input type="file" class="form-control" asp-for="recordImg" name="imgFile2" /><br />
+                </div>
+
+                <br />
+                <i><button class="btn btn-light" type="submit">تعديل</button></i>
+            </form>
+        </div>
+    </div>
+</div>

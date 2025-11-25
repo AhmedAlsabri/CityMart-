@@ -1,0 +1,20 @@
+﻿@model SOOQ2025.Models.Support
+
+<h2>Send Support Message</h2>
+
+<form asp-action="index" method="post">
+   @* <div class="form-group">
+        <label for="UserName">Username</label>
+        <input type="text" class="form-control" id="UserName" name="UserName" required>
+    </div>*@
+    <div class="form-group">
+        <label for="Recive">Message</label>
+        <textarea class="form-control" id="Recive" name="Recive" required></textarea>
+    </div>
+    @*<div class="form-group">
+        <label for="PhoneUser">Phone</label>
+        <input type="number" class="form-control" id="PhoneUser" name="PhoneUser" required>
+    </div>*@
+    <button type="submit" class="btn btn-primary">ارسال </button>
+    <button type="submit" class="btn btn-danger">الغاء </button>
+</form>

@@ -1,0 +1,69 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using SOOQ2025.ViewModel
+@model IEnumerable<UserVM>
+
+@if (Model is not null)
+{
+    <div class="card card-custom mt-1">
+        <div class="card-header">
+            <h3 class="card-title">المستخدمين</h3>
+            <a asp-action="Create" class="btn btn-light">إضافة مستخدم   <i class="bx bx-plus"></i></a>
+        </div>
+        <div class="card-body">
+            <row>
+                <div class="col-sm-12 col-lg-12 col-xs-12">
+                    <table class="table" id="selectedBookEntryGrid">
+                        <thead style="font-size: 18px;">
+                            <tr>
+                                
+                                <th scope="col">#</th>
+                              
+                                <th scope="col">الاسم كامل m  </th>
+
+                                <th scope="col">الايميل</th>
+
+                                <th scope="col">الاجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    
+                                    <td>@item.Id</td>
+                                    <td>@item.Fullname</td>
+                                    <td>@item.Email</td>
+
+                                    <td>
+                                        <div class="action_div">
+                                           @* <div class="action_icon">
+                                                <a asp-action="Edit" asp-route-userid="@item.Id"><i class="bx bx-pencil text-info" style="font-size: 30;"></i></a>
+                                            </div>
+                                            <div class="action_icon">
+                                                <a asp-action="Delete" asp-route-userid="@item.Id"><i class="bx bx-trash text-danger" style="font-size: 30;"></i></a>
+                                            </div>
+*@                                            <div class="action_icon">
+                                                <a asp-route-userid="@item.Id" asp-action="Manage" asp-controller="Roles"><i class="bx bx-circle text-warning" style="font-size: 30;"></i></a>
+                                            </div>
+                                            @if (item.IsActive == 2)
+                                            {
+                                                <div class="action_icon">
+                                                    <a asp-action="Active" class="btn btn-light">مصادقة</a>
+                                                </div>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </row>
+        </div>
+    </div>
+}
+else
+{
+    <br />
+    <div class="alert alert-info">لا توجد بيانات</div>
+}

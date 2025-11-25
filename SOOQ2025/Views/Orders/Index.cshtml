@@ -1,0 +1,71 @@
+﻿@*@using doctor.helpper*@
+@model IEnumerable<Order>
+@{
+
+}
+@if (Model is not null)
+{
+    <div class="card card-custom mt-1">
+        <div class="card-header">
+            <h3 class="card-title">الطلبات</h3>
+            <a asp-action="Create" class="btn btn-light">إضافة طلبية   <i class="bx bx-plus"></i></a>
+        </div>
+        <div class="card-body">
+            <row>
+                <div class="col-sm-12 col-lg-12 col-xs-12">
+                    <table class="table" id="selectedBookEntryGrid">
+                        <thead style="font-size: 18px;">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">رقم المستخدم</th>
+                                <th scope="col">الاسم كامل</th>
+                                <th scope="col">رقم الهاتف</th>
+                                <th scope="col">العنوان</th>
+                                <th scope="col">التاريخ</th>
+                                <th scope="col">حالة الطلب</th>
+                                <th scope="col">الاجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.IdOrder</td>
+                                    <td>@item.Quentity</td>
+                                    <td>@item.Price</td>
+                                    <td>@item.Retrail</td>
+                                    <td>@item.IdPro</td>
+                                    <td>@item.IdRetrail</td>
+                                   @* @foreach (var state in ApplicationConstaint.OrderStatus)
+                                    {
+                                        if (state.Id == item.Status)
+                                        {
+                                            <td>@state.Name</td>
+                                            break;
+                                        }
+                                    }*@
+                                    <td>
+                                        <div class="action_div">
+                                            <div class="action_icon">
+                                                <a asp-action="Edit" asp-route-id="@item.IdOrder"><i class="bx bx-pencil text-info" style="font-size: 30;"></i></a>
+                                            </div>
+                                            <div class="action_icon">
+                                                <a asp-action="Delete" asp-route-id="@item.IdOrder"><i class="bx bx-trash text-danger" style="font-size: 30;"></i></a>
+                                            </div>
+                                            <a asp-action="Details" asp-route-orderId="@item.IdOrder">التفاصيل</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </row>
+        </div>
+    </div>
+}
+else
+{
+    <br />
+    <div class="alert alert-info">لا توجد بيانات</div>
+}

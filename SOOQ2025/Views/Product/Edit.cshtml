@@ -1,0 +1,62 @@
+﻿
+@model Product
+
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">تعديل  بيانات المنتج</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size: 50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit" enctype="multipart/form-data" method="post">
+                <label asp-for="IdPro" >رقم المنتج</label><br />
+                <span class="text-danger" asp-validation-for="IdPro"></span><br />
+                <input readonly  class="form-control" asp-for="IdPro" />
+
+                <label asp-for="Name">الاسم</label><br />
+                <span class="text-danger" asp-validation-for="Name"></span><br />
+                <input class="form-control" asp-for="Name" />
+
+                <label asp-for="prodImage">الصورة</label><br />
+                <span asp-validation-for="prodImage" class="text-danger"></span><br />
+                <input type="file" class="form-control" name="imgFile" />
+                <br />
+                <label asp-for="Descrption">وصف المنتج</label><br />
+                <span class="text-danger" asp-validation-for="Descrption"></span><br />
+                <input class="form-control" asp-for="Descrption" />
+
+                <br />
+                <br />
+                <label asp-for="Unite">الوحدة</label><br />
+                <span class="text-danger" asp-validation-for="Unite"></span><br />
+                <input class="form-control" asp-for="Unite" />
+                <br />
+                <div class="col-md-6">
+                   <label asp-for="IdWho">اسم التاجر</label>
+                <span class="text-danger" asp-validation-for="IdWho"></span>
+                <select asp-for="IdWho" asp-items='@new SelectList(ViewData["Wholesalers"] as List<Wholesaler>,"IdWho","User.Fullname")'>
+                    <option>اختار تاجر الجملة</option>
+                </select>
+                    </div>
+                @*<label asp-for="IdCateg"> تحديد الصنف</label>
+                <span class="text-danger" asp-validation-for="IdCateg "></span>
+                <select asp-for="IdCateg " asp-items='@new SelectList(ViewData["Categroy"] as List<Categroy>, "IdCateg", "Name")'></select>
+                <br />*@
+               @* <br />
+                <label asp-for="IdWho"></label>
+                <span class="text-danger" asp-validation-for="IdWho"></span>
+                <select asp-for="IdWho" asp-items='@new SelectList(ViewData["Wholesalers"] as List<Wholesaler>,"IdWho","Nametrading")'></select>
+                <br />
+                <br />*@
+                @*<label asp-for="IdWho"></label>
+                <span class="text-danger" asp-validation-for="IdWho"></span>
+                <select asp-for="IdWho" asp-items='@new SelectList(ViewData["Wholesalers"] as List<Wholesaler>, "IdWho", "Nametrading")'></select>
+                <br />*@
+                <br />
+                <button class="btn btn-light" type="submit">تعديل</button>
+            </form>
+        </div>
+    </div>
+</div>

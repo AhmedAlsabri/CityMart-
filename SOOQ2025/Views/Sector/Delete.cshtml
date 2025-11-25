@@ -1,0 +1,37 @@
+﻿@model Sector
+<div class="card card-custom">
+    <div class="card-header">
+        <h3 class="card-title">حذف قطاع</h3>
+        <div class="action_icon">
+            <a asp-action="Index"><i class="bx bx-chevron-left text-secondary" style="font-size:50;"></i></a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <h6 class="alert alert-danger">هل تريد حذف القطاع ؟</h6>
+            <form asp-action="Delete" class="row g-2" method="post">
+                <div class="col-12">
+                    <label asp-for="IdSector">رقم القطاع</label><br />
+                    <span class="text-danger" asp-validation-for="IdSector"></span><br />
+                    <input class="form-control" asp-for="IdSector" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Name">الاسم</label><br />
+                    <span class="text-danger" asp-validation-for="Name"></span><br />
+                    <input readonly class="form-control" asp-for="Name" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="Img">الصورة</label><br />
+                    <span asp-validation-for="Img" class="text-danger"></span><br />
+                    <input class="form-control" asp-for="Img" /><br />
+                </div>
+                <div class="col-md-6">
+                    <button class="btn btn-light" type="submit">حذف</button>
+                    <button asp-action="Index" asp-controller="Sector" class="btn btn-danger" type="submit">إلغاء</button>
+                    <div class="col-md-6">
+                       </div>
+                       </div>
+            </form>
+        </div>
+    </div>
+</div>

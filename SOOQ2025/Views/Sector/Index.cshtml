@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Sector>
+
+
+@if (Model is not null)
+{
+    <div class="card card-custom mt-1">
+        <div class="card-header">
+            <h3 class="card-title">القطاعات</h3>
+            <a asp-action="Create" class="btn btn-light">إضافة قطاع<i class="bx bx-plus"></i></a> 
+        </div>
+        <div class="card-body">
+            <row>
+                <div class="col-sm-12 col-lg-12 col-xs-12">
+                    <table class="table" id="selectedBookEntryGrid">
+                        <thead style="font-size: 18px;">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">الاسم</th>
+                                <th scope="col">الصورة</th>                  
+                                <th scope="col">الاجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.IdSector</td>
+                                    <td>@item.Name</td>
+                                    <td>
+                                        <img width="100px" height="70px" src="~/@item.Img">
+                                    </td>
+                                    <td>
+                                        <div class="action_div">
+                                           <div class="action_icon">
+                                              <a asp-action="Edit" asp-route-id="@item.IdSector"><i class="bx bx-pencil text-info" style="font-size: 30;"></i></a>
+                                           </div>
+                                           <div class="action_icon">
+                                               <a asp-action="Delete" asp-route-id="@item.IdSector"><i class="bx bx-trash text-danger" style="font-size: 30;"></i></a>
+                                           </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </row>
+        </div>
+    </div>
+}
+else
+{
+    <br />
+    <div class="alert alert-info">لا توجد بيانات</div>
+}
